@@ -1,0 +1,11 @@
+question,expected_answer,source_file,source_page,answerable
+What are the two phases of a typical RAG pipeline?,Ingestion (chunking embedding and storing in a vector database) and querying (embedding the question and retrieving the closest chunks).,rag_primer.txt,1,yes
+Why does chunk size matter?,Very small chunks lose context while very large chunks dilute key facts and waste prompt space.,rag_primer.txt,1,yes
+What is hybrid search?,It combines vector similarity with keyword matching such as BM25.,rag_primer.txt,1,yes
+How are the ranked lists merged in hybrid search?,With reciprocal rank fusion which adds 1 divided by a constant plus the rank for each list.,rag_primer.txt,1,yes
+What does a reranker do and why is it only applied to top candidates?,It is a cross-encoder that scores the query and passage together; it is slower than vector search so it is applied to about the top twenty candidates.,rag_primer.txt,1,yes
+What is abstention in a RAG system?,The model says it cannot find an answer when the documents do not contain one.,rag_primer.txt,1,yes
+How does an agentic RAG system differ from basic RAG?,The model decides when to search rewrites unclear queries and runs several searches for multi-part questions with a capped number of steps.,rag_primer.txt,1,yes
+Is the language model retrained in RAG?,No. Relevant text is retrieved at query time and placed in the prompt.,rag_primer.txt,1,yes
+What is the capital of Australia?,,,,no
+Who founded the company that created BM25?,,,,no

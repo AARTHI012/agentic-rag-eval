@@ -1,0 +1,11 @@
+answerable,hit,question
+True,True,What are the two phases of a typical RAG pipeline?
+True,True,Why does chunk size matter?
+True,True,What is hybrid search?
+True,True,How are the ranked lists merged in hybrid search?
+True,True,What does a reranker do and why is it only applied to top candidates?
+True,True,What is abstention in a RAG system?
+True,True,How does an agentic RAG system differ from basic RAG?
+True,True,Is the language model retrained in RAG?
+False,,What is the capital of Australia?
+False,,Who founded the company that created BM25?

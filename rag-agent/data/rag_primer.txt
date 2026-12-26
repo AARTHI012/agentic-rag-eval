@@ -1,0 +1,13 @@
+Retrieval-augmented generation, or RAG, is a technique in which a language model answers questions using passages fetched from an external document collection. The model itself is not retrained. Instead, relevant text is retrieved at query time and placed in the prompt.
+
+A typical RAG pipeline has two phases. During ingestion, documents are split into chunks, each chunk is converted into a numeric vector called an embedding, and the vectors are stored in a vector database. During querying, the question is embedded with the same model, and the database returns the chunks whose vectors are closest to the question vector.
+
+Chunk size matters. Very small chunks lose context, while very large chunks dilute the key facts and waste prompt space. Many teams start with chunks of a few hundred tokens and a small overlap between neighbouring chunks, then tune the values using an evaluation set.
+
+Hybrid search combines vector similarity with keyword matching such as BM25. Keyword search is strong at exact terms like product codes and names, while vector search is strong at paraphrases. The two ranked lists are often merged with reciprocal rank fusion, which adds 1 divided by a constant plus the rank for each list.
+
+A reranker is a cross-encoder model that reads the query and a candidate passage together and scores their relevance. It is slower than vector search, so it is usually applied only to the top twenty or so candidates.
+
+Hallucination happens when a model states facts that are not supported by the retrieved text. Good RAG systems instruct the model to cite sources and to say it cannot find an answer when the documents do not contain one. This behaviour is called abstention.
+
+An agentic RAG system lets the model decide when to search, rewrite unclear queries, and run several searches for multi-part questions. The loop is capped at a maximum number of steps so that it cannot run forever.

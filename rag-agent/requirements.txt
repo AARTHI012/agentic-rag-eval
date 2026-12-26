@@ -1,0 +1,8 @@
+chromadb
+sentence-transformers
+pypdf
+rank_bm25
+numpy
+streamlit
+ollama
+openai
